@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>포근포근 핑크 냥이 응원소 🐾</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 배경에 둥둥 떠다니는 도트 하트/반짝이 레이어 -->
+  <div id="bg-sparkles" aria-hidden="true"></div>
+
+  <!-- 클릭 시 튀어나오는 도트 파티클 컨테이너 -->
+  <div id="particle-layer" aria-hidden="true"></div>
+
+  <main class="game-shell">
+    <!-- 상단 도트 타이틀 바 -->
+    <header class="top-bar pixel-box">
+      <div class="title-group">
+        <span class="heart-badge" aria-hidden="true">♥</span>
+        <h1>PINK CAT CHEER CLUB</h1>
+      </div>
+      <div class="controls-group">
+        <span class="pet-counter" id="pet-counter" title="쓰담쓰담 횟수">
+          🐾 <span id="pet-count">0</span>
+        </span>
+        <button
+          id="sound-toggle"
+          class="pixel-btn icon-btn"
+          type="button"
+          aria-label="효과음 켜기 또는 끄기"
+          title="효과음 켜기/끄기"
+        >
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- 메인 스테이지: 고양이 + 말풍선 -->
+    <section class="stage-card pixel-box" aria-live="polite">
+      <div class="cat-badge-row">
+        <span class="cat-name-tag" id="cat-name">딸기 리본 냥이</span>
+        <span class="mood-tag" id="mood-tag">포근함 +100</span>
+      </div>
+
+      <!-- 도트 고양이 캔버스 영역 -->
+      <div class="cat-stage" id="cat-stage">
+        <div class="cat-shadow"></div>
+        <canvas
+          id="cat-canvas"
+          width="160"
+          height="144"
+          aria-label="귀여운 도트 고양이"
+        ></canvas>
+      </div>
+
+      <!-- 레트로 RPG 스타일 응원 대사창 -->
+      <div class="dialog-box pixel-inner-box">
+        <p class="dialog-text" id="dialog-text">
+          아무 곳이나 콕! 눌러봐 🐾 오늘 너를 위한 귀여운 고양이와 응원 한 마디가 도착해!
+        </p>
+        <span class="dialog-cursor" aria-hidden="true">▼</span>
+      </div>
+
+      <p class="hint-text">
+        ✨ 화면 아무 곳이나 톡톡 눌러보세요 (스페이스바도 돼요!) ✨
+      </p>
+    </section>
+
+    <!-- 하단 귀염 뽀짝 상태 메시지 -->
+    <footer class="footer-note">
+      <span id="milestone-text">오늘도 숨 쉬느라 고생 많았어. 맘껏 쉬어가도 돼 🍓</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

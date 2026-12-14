@@ -1,0 +1,378 @@
+:root {
+  --pink-bg-1: #ffe6f2;
+  --pink-bg-2: #ffd6ea;
+  --pink-card: #fff7fb;
+  --pink-soft: #ffc2e0;
+  --pink-mid: #ff8ec7;
+  --pink-hot: #ff5ca8;
+  --pink-deep: #8c3b64;
+  --plum-outline: #5e2745;
+  --cream: #fffdf9;
+  --butter: #fff3b8;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Galmuri11", "Galmuri9", "DungGeunMo", "Press Start 2P", "Malgun Gothic", monospace;
+  color: var(--plum-outline);
+  overflow-x: hidden;
+  cursor: pointer;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  /* 아기자기한 핑크 체크(깅엄) 도트 배경 */
+  background-color: var(--pink-bg-1);
+  background-image:
+    linear-gradient(90deg, rgba(255, 182, 217, 0.28) 50%, transparent 50%),
+    linear-gradient(rgba(255, 182, 217, 0.28) 50%, transparent 50%);
+  background-size: 32px 32px;
+}
+
+/* 배경 부유 스파클 레이어 */
+#bg-sparkles,
+#particle-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+#particle-layer {
+  z-index: 20;
+}
+
+.bg-float {
+  position: absolute;
+  font-size: 16px;
+  opacity: 0.55;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(105vh) scale(0.9);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.game-shell {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 도트 스타일 픽셀 박스 */
+.pixel-box {
+  background: var(--pink-card);
+  border: 4px solid var(--plum-outline);
+  box-shadow:
+    inset -4px -4px 0 0 var(--pink-soft),
+    inset 4px 4px 0 0 #ffffff,
+    6px 6px 0 0 rgba(140, 59, 100, 0.25);
+}
+
+.pixel-inner-box {
+  background: #ffffff;
+  border: 3px solid var(--plum-outline);
+  box-shadow:
+    inset -3px -3px 0 0 #ffe3f1,
+    inset 3px 3px 0 0 #fff7fb;
+}
+
+/* 상단 바 */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  gap: 10px;
+}
+
+.title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.heart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: var(--pink-hot);
+  color: #ffffff;
+  border: 2px solid var(--plum-outline);
+  font-size: 13px;
+  animation: heartbeat 1.4s steps(2, end) infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-family: "Press Start 2P", "Galmuri11", monospace;
+  font-size: clamp(10px, 2.5vw, 13px);
+  letter-spacing: 0.5px;
+  color: var(--pink-deep);
+}
+
+.controls-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pet-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  background: var(--butter);
+  border: 2px solid var(--plum-outline);
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--plum-outline);
+}
+
+.pixel-btn {
+  font-family: inherit;
+  background: var(--pink-soft);
+  border: 2px solid var(--plum-outline);
+  box-shadow: inset -2px -2px 0 0 var(--pink-mid), inset 2px 2px 0 0 #ffffff;
+  color: var(--plum-outline);
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 14px;
+  transition: transform 0.06s;
+}
+
+.pixel-btn:hover {
+  background: #ffd3ea;
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: inset 2px 2px 0 0 var(--pink-mid);
+}
+
+/* 메인 스테이지 카드 */
+.stage-card {
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.cat-badge-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cat-name-tag {
+  background: var(--pink-hot);
+  color: #ffffff;
+  border: 2px solid var(--plum-outline);
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 2px 2px 0 0 rgba(94, 39, 69, 0.25);
+}
+
+.mood-tag {
+  background: #fff0f7;
+  color: var(--pink-deep);
+  border: 2px dashed var(--pink-mid);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+/* 고양이 무대 */
+.cat-stage {
+  position: relative;
+  width: 100%;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 55%, #ffffff 0%, #ffeaf4 65%, #ffd9ec 100%);
+  border: 3px solid var(--plum-outline);
+  box-shadow: inset 0 4px 0 0 #ffffff;
+  overflow: hidden;
+}
+
+.cat-shadow {
+  position: absolute;
+  bottom: 22px;
+  width: 112px;
+  height: 18px;
+  background: rgba(255, 142, 199, 0.35);
+  border-radius: 50%;
+}
+
+#cat-canvas {
+  position: relative;
+  z-index: 2;
+  width: 180px;
+  height: 162px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  animation: catIdle 1.6s steps(2, end) infinite;
+}
+
+@keyframes catIdle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.cat-stage.boing #cat-canvas {
+  animation: catBoing 0.34s steps(4, end);
+}
+
+@keyframes catBoing {
+  0% {
+    transform: scale(1, 1) translateY(0);
+  }
+  30% {
+    transform: scale(1.12, 0.88) translateY(6px);
+  }
+  65% {
+    transform: scale(0.94, 1.08) translateY(-14px);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+}
+
+/* 대사창 */
+.dialog-box {
+  position: relative;
+  width: 100%;
+  min-height: 98px;
+  padding: 14px 16px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.dialog-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--plum-outline);
+  word-break: keep-all;
+}
+
+.dialog-cursor {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 12px;
+  color: var(--pink-hot);
+  animation: cursorBlink 0.7s steps(2, end) infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.2;
+    transform: translateY(2px);
+  }
+}
+
+.hint-text {
+  margin: 0;
+  font-size: 12px;
+  color: var(--pink-deep);
+  opacity: 0.85;
+  text-align: center;
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 13px;
+  color: var(--pink-deep);
+  background: rgba(255, 255, 255, 0.75);
+  border: 2px solid var(--pink-mid);
+  padding: 8px 12px;
+}
+
+/* 클릭 시 튀어나오는 도트 파티클 */
+.click-particle {
+  position: fixed;
+  font-size: 18px;
+  pointer-events: none;
+  animation: popBurst 0.85s ease-out forwards;
+  z-index: 30;
+}
+
+@keyframes popBurst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .stage-card {
+    padding: 14px 12px;
+  }
+  .dialog-text {
+    font-size: 14px;
+  }
+  #cat-canvas {
+    width: 156px;
+    height: 140px;
+  }
+}
